@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Shuttumani ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffd6e8,#fff);
+overflow-x:hidden;
+overflow-y:auto;
+}
+
+.page{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+flex-direction:column;
+padding-buttom:50px;
+}
+
+h1{
+font-size:40px;
+color:#ff1493;
+margin-bottom:20px;
+}
+
+p{
+font-size:18px;
+color:#555;
+margin-bottom:20px;
+}
+
+input{
+padding:12px;
+border:none;
+border-radius:10px;
+width:220px;
+text-align:center;
+font-size:18px;
+}
+
+button{
+margin-top:20px;
+padding:12px 30px;
+border:none;
+border-radius:30px;
+background:#ff1493;
+color:white;
+font-size:18px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+#error{
+margin-top:15px;
+color:red;
+font-weight:bold;
+}
+
+#home{
+display:none;
+text-align:center;
+padding:20px;
+flex-direction:column;
+}
+/* Floating Hearts & Flowers */
+
+.heart,.flower{
+position:fixed;
+top:-50px;
+font-size:25px;
+animation:fall linear infinite;
+pointer-events:none;
+z-index:9999;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-50px) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+/* ==========================
+   PHOTO GALLERY
+========================== */
+
+.gallery {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.gallery h2 {
+    font-size: 2.2rem;
+    color: #ff4d88;
+    margin-bottom: 30px;
+}
+
+.gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.gallery-container img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 4px solid white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.gallery-container img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(255,77,136,0.5);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="page" id="login">
+
+<h1>💖 A Small Surprise 💖</h1>
+
+<p>Only for Shuttumani ❤️</p>
+
+<input
+type="password"
+id="pass"
+placeholder="Enter Password">
+
+<button onclick="checkPass()">
+Open Surprise
+</button>
+
+<p id="error"></p>
+
+</div>
+
+<div class="page" id="home">
+
+<h1>🎉 Happy Birthday Thangooo 🎉</h1>
+
+<p>Made with lots of love ❤️</p>
+<div id="letterBox" style="display:none;background:white;padding:20px;border-radius:20px;max-width:350px;margin:20px auto;box-shadow:0 0 15px pink;">
+<h2>💌 Open Letter</h2>
+
+<p>
+Happy Birthday Thangooo ❤️<br><br>
+
+Nee eppovum happy ah irukanum.
+Un smile eppovum ippadiye irukanum.
+Today is all about you. 💖<br><br>
+
+Once Again Happy Birthday Shuttumani 🎂🌸
+</p>
+
+</div>
+
+<button onclick="openLetter()">
+💌 Open Letter
+</button>
+
+<button onclick="showCake()">
+🎂 Surprise Cake
+</button>
+
+<div id="cake" style="display:none;font-size:120px;margin-top:20px;">
+🎂
+</div>
+<div class="gallery-container">
+    <img src="1.1.jpeg">
+    <img src="1.jpeg">
+    <img src="2.jpeg">
+    <img src="4.jpeg">
+    <img src="5.jpeg">
+    <img src="6.jpeg">
+    <img src="7.jpeg">
+    <img src="8.jpeg">
+    <img src="9.jpeg">
+    <img src="10.jpeg">
+    <img src="11.jpeg">
+    <img src="12.jpeg">
+    <img src="13.jpeg">
+    <img src="14.jpeg">
+    <img src="15.jpeg">
+</div>
+</div>
+<script>
+
+
+function checkPass(){
+
+let password=document.getElementById("pass").value;
+
+if(password=="0410"){
+
+document.getElementById("login").style.display="none";
+document.getElementById("home").style.display="flex";
+document.getElementById("bgMusic").play();
+
+setInterval(createHeart,300);
+setInterval(createFlower,600);
+
+}else{
+
+document.getElementById("error").innerHTML="Wrong Password ❤️";
+
+}
+
+}
+function openLetter(){
+document.getElementById("letterBox").style.display="block";
+}
+
+function showCake(){
+document.getElementById("cake").style.display="block";
+}
+
+function createHeart(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+function createFlower(){
+
+let flower=document.createElement("div");
+
+flower.className="flower";
+flower.innerHTML="🌸";
+
+flower.style.left=Math.random()*100+"vw";
+flower.style.animationDuration=(Math.random()*3+4)+"s";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{
+flower.remove();
+},7000);
+
+}
+</script>
+
+<audio controls>
+  <source src="audio1file.mp3.mpeg" type="audio/mpeg">
+</audio>
+</body>
+</html>
